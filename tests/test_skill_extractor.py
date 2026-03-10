@@ -1,7 +1,6 @@
 """Tests for skill extraction."""
 
 import json
-from pathlib import Path
 
 import pytest
 

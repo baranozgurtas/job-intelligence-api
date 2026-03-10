@@ -1,15 +1,13 @@
 """Tests for the FastAPI application."""
 
-import pytest
-
 # Pre-load model before creating TestClient to avoid MLflow connection timeout in lifespan
 import src.api.app as app_module
 
 app_module.load_model()
 
-from fastapi.testclient import TestClient
+from fastapi.testclient import TestClient  # noqa: E402
 
-from src.api.app import app
+from src.api.app import app  # noqa: E402
 
 client = TestClient(app)
 

@@ -46,7 +46,6 @@ class SkillExtractor:
     def extract(self, text: str) -> list[ExtractedSkill]:
         """Extract skills from text with confidence scores."""
         results = []
-        text_lower = text.lower()
 
         for skill, pattern in self.skill_patterns.items():
             matches = pattern.findall(text)

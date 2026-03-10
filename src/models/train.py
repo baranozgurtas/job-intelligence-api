@@ -16,7 +16,6 @@ from pathlib import Path
 import joblib
 import mlflow
 import mlflow.sklearn
-import numpy as np
 import pandas as pd
 import yaml
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
@@ -255,9 +254,9 @@ if __name__ == "__main__":
     config_path = sys.argv[1] if len(sys.argv) > 1 else None
     results = train(config_path)
     print(f"\n{'='*60}")
-    print(f"Training complete.")
+    print("Training complete.")
     print(f"Best model: {results['best']}")
     print(f"{'='*60}")
-    print(f"\nAll models:")
+    print("\nAll models:")
     for r in results["all_results"]:
         print(f"  {r['model']:25s}  F1={r['f1_macro']:.4f}  Acc={r['accuracy']:.4f}")

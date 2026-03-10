@@ -141,7 +141,7 @@ def main():
     # Print summary
     print(f"\nDataset ready: {len(df)} samples")
     print(f"Class distribution:\n{df['role'].value_counts()}")
-    print(f"\nSkill taxonomy built from real data:")
+    print("\nSkill taxonomy built from real data:")
     for role, skills in taxonomy.items():
         print(f"  {role}: {len(skills)} skills (top 5: {', '.join(skills[:5])})")
 

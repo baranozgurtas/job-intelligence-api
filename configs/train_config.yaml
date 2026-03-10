@@ -1,0 +1,50 @@
+# Training configuration
+model:
+  name: "job-classifier"
+  version: "2.0.0"
+
+data:
+  test_size: 0.2
+  random_state: 42
+
+text_features:
+  max_features: 15000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+
+classifier:
+  # Default classifier (used when running single model)
+  type: "logistic_regression"
+
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    solver: "lbfgs"
+    class_weight: "balanced"
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 50
+    min_samples_split: 5
+    class_weight: "balanced"
+    n_jobs: -1
+
+  gradient_boosting:
+    n_estimators: 200
+    learning_rate: 0.1
+    max_depth: 5
+
+  svm:
+    C: 1.0
+    class_weight: "balanced"
+    max_iter: 2000
+
+mlflow:
+  experiment_name: "job-classifier"
+  tracking_uri: "http://localhost:5000"
+  registry_model_name: "job-posting-classifier"
+
+skill_extractor:
+  taxonomy_path: "data/skill_taxonomy.json"
+

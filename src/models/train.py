@@ -91,7 +91,12 @@ def prepare_data(config: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     # Ensure text column exists
     if "text" not in df.columns:
-        df["text"] = df["job_title"] + " | " + df.get("job_skills", "")
+        if "job_title" in df.columns and "job_skills" in df.columns:
+            df["text"] = df["job_title"] + " | " + df["job_skills"]
+        elif "title" in df.columns and "description" in df.columns:
+            df["text"] = df["title"] + " — " + df["description"]
+        else:
+            raise ValueError(f"Cannot build text feature. Columns: {list(df.columns)}")
 
     train_df, test_df = train_test_split(
         df,

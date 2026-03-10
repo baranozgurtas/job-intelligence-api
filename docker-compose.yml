@@ -1,0 +1,71 @@
+services:
+  # --- MLflow Tracking Server ---
+  mlflow:
+    image: python:3.11-slim
+    container_name: mlflow-server
+    command: >
+      bash -c "pip install mlflow==2.10.0 --quiet &&
+               mlflow server --host 0.0.0.0 --port 5000
+               --backend-store-uri sqlite:///mlflow.db
+               --default-artifact-root /mlflow/artifacts"
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # --- Job Classifier API ---
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: job-classifier-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+
+  # --- Streamlit UI ---
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: job-classifier-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - API_URL=http://api:8000
+
+  # --- Training Job (one-off) ---
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: job-classifier-trainer
+    command: ["python", "-m", "src.models.train"]
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+    profiles:
+      - train
+
+volumes:
+  mlflow-data:

@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+.git
+.github
+.ruff_cache
+.pytest_cache
+*.egg-info
+mlruns/
+notebooks/
+.env
+*.md
+LICENSE
+data/raw/
+.DS_Store

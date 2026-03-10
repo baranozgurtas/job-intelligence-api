@@ -82,6 +82,7 @@ def prepare_data(config: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     if not data_path.exists():
         logger.info("Processed dataset not found. Running preprocessing...")
         from src.data.preprocess import load_and_preprocess
+
         df = load_and_preprocess()
         data_path.parent.mkdir(exist_ok=True)
         df.to_csv(data_path, index=False)
@@ -119,14 +120,16 @@ def train_single_model(
         logger.info(f"[{clf_type}] MLflow run ID: {run.info.run_id}")
 
         # Log params
-        mlflow.log_params({
-            "classifier_type": clf_type,
-            "max_features": config["text_features"]["max_features"],
-            "ngram_range": str(config["text_features"]["ngram_range"]),
-            "n_train": len(train_df),
-            "n_test": len(test_df),
-            "class_balance": str(y_train.value_counts().to_dict()),
-        })
+        mlflow.log_params(
+            {
+                "classifier_type": clf_type,
+                "max_features": config["text_features"]["max_features"],
+                "ngram_range": str(config["text_features"]["ngram_range"]),
+                "n_train": len(train_df),
+                "n_test": len(test_df),
+                "class_balance": str(y_train.value_counts().to_dict()),
+            }
+        )
         mlflow.log_params({f"clf_{k}": v for k, v in clf_params.items()})
 
         # Build and train
@@ -165,10 +168,15 @@ def train_single_model(
         # Confusion matrix
         cm = confusion_matrix(y_test, y_pred, labels=sorted(y_train.unique()))
         cm_path = ARTIFACTS_DIR / f"confusion_matrix_{clf_type}.json"
-        cm_path.write_text(json.dumps({
-            "labels": sorted(y_train.unique().tolist()),
-            "matrix": cm.tolist(),
-        }, indent=2))
+        cm_path.write_text(
+            json.dumps(
+                {
+                    "labels": sorted(y_train.unique().tolist()),
+                    "matrix": cm.tolist(),
+                },
+                indent=2,
+            )
+        )
         mlflow.log_artifact(str(cm_path))
 
         # Log model to MLflow
@@ -253,10 +261,10 @@ def train(config_path: str | None = None) -> dict:
 if __name__ == "__main__":
     config_path = sys.argv[1] if len(sys.argv) > 1 else None
     results = train(config_path)
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("Training complete.")
     print(f"Best model: {results['best']}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print("\nAll models:")
     for r in results["all_results"]:
         print(f"  {r['model']:25s}  F1={r['f1_macro']:.4f}  Acc={r['accuracy']:.4f}")

@@ -39,9 +39,7 @@ class SkillExtractor:
                 self.skill_to_roles.setdefault(skill, []).append(role)
                 # Create case-insensitive regex pattern with word boundaries
                 escaped = re.escape(skill)
-                self.skill_patterns[skill] = re.compile(
-                    rf"\b{escaped}\b", re.IGNORECASE
-                )
+                self.skill_patterns[skill] = re.compile(rf"\b{escaped}\b", re.IGNORECASE)
 
     def extract(self, text: str) -> list[ExtractedSkill]:
         """Extract skills from text with confidence scores."""

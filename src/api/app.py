@@ -133,10 +133,7 @@ async def classify(request: ClassifyRequest):
     skills = []
     if SKILL_EXTRACTOR:
         extracted = SKILL_EXTRACTOR.extract(text)
-        skills = [
-            SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles)
-            for s in extracted
-        ]
+        skills = [SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles) for s in extracted]
 
     return ClassifyResponse(**result, skills=skills)
 
@@ -153,8 +150,7 @@ async def batch_classify(request: BatchClassifyRequest):
         if SKILL_EXTRACTOR:
             extracted = SKILL_EXTRACTOR.extract(text)
             skills = [
-                SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles)
-                for s in extracted
+                SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles) for s in extracted
             ]
 
         results.append(ClassifyResponse(**result, skills=skills))
@@ -170,10 +166,7 @@ async def extract_skills(request: ClassifyRequest):
 
     text = f"{request.title} — {request.description}"
     extracted = SKILL_EXTRACTOR.extract(text)
-    return [
-        SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles)
-        for s in extracted
-    ]
+    return [SkillTag(skill=s.skill, confidence=s.confidence, primary_roles=s.primary_roles) for s in extracted]
 
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])

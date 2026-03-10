@@ -17,6 +17,7 @@ def taxonomy_path(tmp_path):
 @pytest.fixture
 def extractor(taxonomy_path):
     from src.models.skill_extractor import SkillExtractor
+
     return SkillExtractor(taxonomy_path)
 
 

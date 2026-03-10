@@ -23,21 +23,50 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 # Role classification keywords (applied to job titles)
 # ---------------------------------------------------------------------------
 MLE_KEYWORDS = [
-    "machine learning", "ml engineer", "mlops", "mls engineer", "ml accelerator",
-    "deep learning", "ai engineer", "artificial intelligence engineer",
-    "nlp engineer", "computer vision engineer",
+    "machine learning",
+    "ml engineer",
+    "mlops",
+    "mls engineer",
+    "ml accelerator",
+    "deep learning",
+    "ai engineer",
+    "artificial intelligence engineer",
+    "nlp engineer",
+    "computer vision engineer",
 ]
 DE_KEYWORDS = [
-    "data engineer", "etl", "data warehouse", "data pipeline", "data platform",
-    "data architect", "database admin", "database developer", "data modeling",
-    "data modeler", "data infrastructure", "dbt developer", "data manager",
-    "data steward", "master data", "data governance", "data management",
+    "data engineer",
+    "etl",
+    "data warehouse",
+    "data pipeline",
+    "data platform",
+    "data architect",
+    "database admin",
+    "database developer",
+    "data modeling",
+    "data modeler",
+    "data infrastructure",
+    "dbt developer",
+    "data manager",
+    "data steward",
+    "master data",
+    "data governance",
+    "data management",
     "data integration",
 ]
 DS_KEYWORDS = [
-    "data scientist", "data analyst", "data analysis", "research scientist",
-    "quantitative", "analytics engineer", "business intelligence", "bi analyst",
-    "bi developer", "data science manager", "analytics manager", "insight analyst",
+    "data scientist",
+    "data analyst",
+    "data analysis",
+    "research scientist",
+    "quantitative",
+    "analytics engineer",
+    "business intelligence",
+    "bi analyst",
+    "bi developer",
+    "data science manager",
+    "analytics manager",
+    "insight analyst",
 ]
 
 
@@ -82,7 +111,7 @@ def load_and_preprocess(raw_dir: Path | None = None) -> pd.DataFrame:
 
     # Log mapping stats
     mapped = postings["role"].notna().sum()
-    logger.info(f"Title mapping: {mapped}/{len(postings)} ({mapped/len(postings)*100:.1f}%) mapped to roles")
+    logger.info(f"Title mapping: {mapped}/{len(postings)} ({mapped / len(postings) * 100:.1f}%) mapped to roles")
 
     # Filter to mapped rows and merge with skills
     labeled = postings[postings["role"].notna()].copy()

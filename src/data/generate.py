@@ -16,25 +16,75 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 SKILL_TAXONOMY = {
     "ml_engineer": [
-        "PyTorch", "TensorFlow", "MLflow", "Kubeflow", "Docker", "Kubernetes",
-        "CI/CD", "Model Serving", "Feature Store", "Python", "AWS SageMaker",
-        "GPU Optimization", "ONNX", "TensorRT", "Distributed Training",
-        "Experiment Tracking", "Model Monitoring", "REST APIs", "gRPC",
-        "Weights & Biases", "Ray", "Triton Inference Server",
+        "PyTorch",
+        "TensorFlow",
+        "MLflow",
+        "Kubeflow",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Model Serving",
+        "Feature Store",
+        "Python",
+        "AWS SageMaker",
+        "GPU Optimization",
+        "ONNX",
+        "TensorRT",
+        "Distributed Training",
+        "Experiment Tracking",
+        "Model Monitoring",
+        "REST APIs",
+        "gRPC",
+        "Weights & Biases",
+        "Ray",
+        "Triton Inference Server",
     ],
     "data_engineer": [
-        "Apache Spark", "Apache Kafka", "Airflow", "dbt", "SQL", "Python",
-        "AWS Glue", "Snowflake", "BigQuery", "Redshift", "Data Modeling",
-        "ETL Pipelines", "Data Warehousing", "Terraform", "Docker",
-        "Delta Lake", "Apache Flink", "Databricks", "Fivetran", "Great Expectations",
-        "Data Governance", "Schema Registry",
+        "Apache Spark",
+        "Apache Kafka",
+        "Airflow",
+        "dbt",
+        "SQL",
+        "Python",
+        "AWS Glue",
+        "Snowflake",
+        "BigQuery",
+        "Redshift",
+        "Data Modeling",
+        "ETL Pipelines",
+        "Data Warehousing",
+        "Terraform",
+        "Docker",
+        "Delta Lake",
+        "Apache Flink",
+        "Databricks",
+        "Fivetran",
+        "Great Expectations",
+        "Data Governance",
+        "Schema Registry",
     ],
     "data_scientist": [
-        "Python", "R", "SQL", "Pandas", "Scikit-learn", "XGBoost",
-        "Statistical Modeling", "A/B Testing", "Hypothesis Testing",
-        "Feature Engineering", "NLP", "Computer Vision", "Time Series",
-        "Bayesian Methods", "Tableau", "Power BI", "Jupyter",
-        "Causal Inference", "Deep Learning", "LLMs", "Hugging Face",
+        "Python",
+        "R",
+        "SQL",
+        "Pandas",
+        "Scikit-learn",
+        "XGBoost",
+        "Statistical Modeling",
+        "A/B Testing",
+        "Hypothesis Testing",
+        "Feature Engineering",
+        "NLP",
+        "Computer Vision",
+        "Time Series",
+        "Bayesian Methods",
+        "Tableau",
+        "Power BI",
+        "Jupyter",
+        "Causal Inference",
+        "Deep Learning",
+        "LLMs",
+        "Hugging Face",
     ],
 }
 
@@ -42,12 +92,18 @@ SKILL_TAXONOMY = {
 # Template components
 # ---------------------------------------------------------------------------
 COMPANY_TYPES = [
-    "a fast-growing fintech startup", "a leading e-commerce platform",
-    "an enterprise SaaS company", "a healthcare AI company",
-    "a top-tier investment bank", "a global logistics provider",
-    "a cutting-edge autonomous vehicle company", "a Series B climate-tech startup",
-    "a Fortune 500 retail company", "a leading adtech platform",
-    "a mid-stage biotech firm", "a next-gen gaming studio",
+    "a fast-growing fintech startup",
+    "a leading e-commerce platform",
+    "an enterprise SaaS company",
+    "a healthcare AI company",
+    "a top-tier investment bank",
+    "a global logistics provider",
+    "a cutting-edge autonomous vehicle company",
+    "a Series B climate-tech startup",
+    "a Fortune 500 retail company",
+    "a leading adtech platform",
+    "a mid-stage biotech firm",
+    "a next-gen gaming studio",
 ]
 
 SENIORITY_SIGNALS = {
@@ -62,12 +118,10 @@ MLE_TEMPLATES = [
     "Responsibilities include building {skills_0} pipelines, optimizing model inference with {skills_1}, "
     "and managing the full ML lifecycle using {skills_2}. Experience with {skills_3} and {skills_4} is essential. "
     "You should be comfortable with {skills_5} and have {seniority} of experience in ML engineering.",
-
     "Join our ML Platform team to build scalable, reliable machine learning infrastructure. "
     "You'll design model training pipelines using {skills_0} and {skills_1}, deploy models via {skills_2}, "
     "and ensure production reliability with {skills_3}. We value engineers who can work with {skills_4} "
     "and have deep expertise in {skills_5}. This role requires {seniority} of relevant experience.",
-
     "As an ML Engineer at {company}, you will bridge the gap between research and production. "
     "Core responsibilities: building end-to-end ML pipelines with {skills_0}, serving models using {skills_1} "
     "and {skills_2}, implementing {skills_3} for continuous improvement, and containerizing workloads with {skills_4}. "
@@ -79,12 +133,10 @@ DE_TEMPLATES = [
     "You will design and implement {skills_0} pipelines, manage data workflows with {skills_1}, "
     "and ensure data quality using {skills_2}. Experience with {skills_3} and {skills_4} is required. "
     "You'll work with {skills_5} to support analytics and ML teams. {seniority} of experience expected.",
-
     "Join {company} as a Data Engineer to architect our next-generation data platform. "
     "You'll build real-time and batch processing systems using {skills_0} and {skills_1}, "
     "implement data transformations with {skills_2}, and manage cloud infrastructure via {skills_3}. "
     "Proficiency in {skills_4} and {skills_5} is a must. This position requires {seniority} of experience.",
-
     "Our Data Engineering team needs a skilled engineer to scale our data ecosystem. "
     "Daily work involves building {skills_0} workflows, optimizing {skills_1} queries, "
     "ensuring data governance with {skills_2}, and maintaining {skills_3} infrastructure. "
@@ -96,12 +148,10 @@ DS_TEMPLATES = [
     "You will apply {skills_0} and {skills_1} to solve complex problems, build predictive models using {skills_2}, "
     "and communicate findings via {skills_3}. Experience with {skills_4} and {skills_5} is preferred. "
     "This role requires {seniority} of experience in data science or a related quantitative field.",
-
     "Join {company} as a Data Scientist to lead analytical initiatives across the organization. "
     "You'll design experiments using {skills_0}, build ML models with {skills_1} and {skills_2}, "
     "and present insights through {skills_3}. Proficiency in {skills_4} and hands-on {skills_5} experience "
     "are essential. {seniority} of experience in a data science role required.",
-
     "As a Data Scientist, you'll work on high-impact projects involving {skills_0} and {skills_1}. "
     "Responsibilities include {skills_2} for business optimization, {skills_3} for stakeholder reporting, "
     "and developing {skills_4} solutions. Strong foundation in {skills_5} is expected. "
@@ -116,16 +166,25 @@ ROLE_TEMPLATES = {
 
 ROLE_TITLES = {
     "ml_engineer": [
-        "Machine Learning Engineer", "ML Engineer", "MLOps Engineer",
-        "ML Platform Engineer", "Applied ML Engineer",
+        "Machine Learning Engineer",
+        "ML Engineer",
+        "MLOps Engineer",
+        "ML Platform Engineer",
+        "Applied ML Engineer",
     ],
     "data_engineer": [
-        "Data Engineer", "Senior Data Engineer", "Analytics Engineer",
-        "Data Platform Engineer", "ETL Developer",
+        "Data Engineer",
+        "Senior Data Engineer",
+        "Analytics Engineer",
+        "Data Platform Engineer",
+        "ETL Developer",
     ],
     "data_scientist": [
-        "Data Scientist", "Senior Data Scientist", "Applied Scientist",
-        "Quantitative Analyst", "Research Scientist - Applied",
+        "Data Scientist",
+        "Senior Data Scientist",
+        "Applied Scientist",
+        "Quantitative Analyst",
+        "Research Scientist - Applied",
     ],
 }
 
@@ -155,9 +214,14 @@ def generate_posting(role: str) -> dict:
     title = random.choice(ROLE_TITLES[role])
 
     description = template.format(
-        skills_0=skills[0], skills_1=skills[1], skills_2=skills[2],
-        skills_3=skills[3], skills_4=skills[4], skills_5=skills[5],
-        seniority=seniority, company=company,
+        skills_0=skills[0],
+        skills_1=skills[1],
+        skills_2=skills[2],
+        skills_3=skills[3],
+        skills_4=skills[4],
+        skills_5=skills[5],
+        seniority=seniority,
+        company=company,
     )
 
     return {
